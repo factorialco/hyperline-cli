@@ -18,6 +18,7 @@ RSpec.configure do |config|
 
   config.before do
     Hyperline.reset!
+    allow_any_instance_of(Faraday::Retry::Middleware).to receive(:sleep)
   end
 end
 
