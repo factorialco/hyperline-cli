@@ -37,8 +37,9 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - Reads are now retried on 429 and 5xx, as `max_retries` documents. The error was raised before the
-  retry middleware saw the response, so every read was attempted once. A `Retry-After` of up to
-  10 seconds is honoured; a longer one raises straight away.
+  retry middleware saw the response, so every read was attempted once. A retry waits for the time in
+  `x-ratelimit-reset` or `Retry-After`; if that is more than 15 seconds away, the error is raised
+  straight away.
 - Both issues listed as known under 0.2.1 below. `Subscriptions#list` used `/v1/subscriptions`,
   which answers 404 `Route not found`, so the method could never return; listing now goes through
   the v2 path. `base_path` deliberately stays on v1, because the action sub-paths genuinely live
