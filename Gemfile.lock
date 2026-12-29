@@ -3,7 +3,7 @@ PATH
   specs:
     hyperline (0.2.1)
       faraday (~> 2.0)
-      faraday-retry (~> 2.0)
+      faraday-retry (~> 2.2)
 
 GEM
   remote: https://rubygems.org/
